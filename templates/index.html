@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IPL Win Predictor</title>
+    <style>
+        body {
+            font-family: 'cambria',  sans-serif;
+             background: linear-gradient(to right, #ffcc99 0%, #0000cc 98%);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            background-color:lightblue;
+
+            max-width: 500px;
+            font-size: 30px;
+            margin: 80px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: conic-gradient();
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            padding: 30px 25px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #343a40;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        select, button {
+            font-family: 'cambria',  sans-serif;
+
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #0d6efd;
+            box-shadow: 0 0 5px rgba(13,110,253,0.5);
+        }
+
+        button {
+            background-color: #0d6efd;
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0b5ed7;
+        }
+
+        .alert {
+            background-color: #d1e7dd;
+            color: #0f5132;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2>IPL Win Predictor</h2>
+            <form action="/predict" method="post">
+                <label for="team1">Team 1</label>
+                <select id="team1" name="team1" required>
+                    {% for team in teams %}
+                    <option value="{{ team }}">{{ team }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="team2">Team 2</label>
+                <select id="team2" name="team2" required>
+                    {% for team in teams %}
+                    <option value="{{ team }}">{{ team }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="toss_winner">Toss Winner</label>
+                <select id="toss_winner" name="toss_winner" required>
+                    {% for team in teams %}
+                    <option value="{{ team }}">{{ team }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="toss_decision">Toss Decision</label>
+                <select id="toss_decision" name="toss_decision" required>
+                    {% for decision in toss_decisions %}
+                    <option value="{{ decision }}">{{ decision.capitalize() }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Predict Winner</button>
+            </form>
+
+            {% if prediction %}
+            <div class="alert">
+                Predicted Winner: <strong>{{ prediction }}</strong>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

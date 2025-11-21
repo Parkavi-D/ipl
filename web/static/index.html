@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>IPL Win Predictor</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 20px; }
+      .bar { height: 30px; background: #eee; margin: 8px 0; border-radius: 6px; overflow: hidden; }
+      .fill { height: 100%; text-align: center; line-height: 30px; color: #fff; }
+      label { display: block; margin-top: 8px; }
+      button { margin-top: 12px; padding: 8px 16px; border: none; background: #2196F3; color: white; border-radius: 6px; cursor: pointer; }
+      button:hover { background: #1976D2; }
+    </style>
+  </head>
+  <body>
+    <h2>IPL Win Predictor (Demo)</h2>
+
+    <label>Team 1: <input id="t1" value="Mumbai Indians"></label>
+    <label>Team 2: <input id="t2" value="Chennai Super Kings"></label>
+    <label>Venue: <input id="venue" value="Wankhede Stadium"></label>
+    <label>Toss Winner: <input id="toss" value="Mumbai Indians"></label>
+    <label>Toss Decision: <input id="toss_dec" value="bat"></label>
+
+    <button id="pred">Predict</button>
+
+    <h3>Result</h3>
+    <div id="result"></div>
+
+    <script>
+      document.getElementById('pred').onclick = async function () {
+        const payload = {
+          team1: document.getElementById('t1').value,
+          team2: document.getElementById('t2').value,
+          venue: document.getElementById('venue').value,
+          toss_winner: document.getElementById('toss').value,
+          toss_decision: document.getElementById('toss_dec').value
+        };
+
+        const res = await fetch('/predict', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        const json = await res.json();
+        const rdiv = document.getElementById('result');
+        rdiv.innerHTML = `
+          <div>${json.team1}: ${(json.prob_team1 * 100).toFixed(1)}%</div>
+          <div class='bar'>
+            <div class='fill' style='width:${json.prob_team1 * 100}%; background:linear-gradient(90deg,#4CAF50,#2196F3)'>
+              ${(json.prob_team1 * 100).toFixed(1)}%
+            </div>
+          </div>
+          <div>${json.team2}: ${(json.prob_team2 * 100).toFixed(1)}%</div>
+        `;
+      };
+    </script>
+  </body>
+</html>
